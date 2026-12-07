@@ -1,0 +1,7 @@
+## Interface: 11200
+## Title: |cffff9e38Pickpocket|r |cffffd6a8[Fostercare5988]|r
+## Notes: Rogues: one key picks the pocket of every humanoid in reach while you are in stealth, and takes the loot
+## Author: Fostercare5988
+## X-Maintainer: Fostercare5988
+## Version: 1.0.0
+Pickpocket.lua

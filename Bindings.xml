@@ -1,0 +1,3 @@
+<Bindings>
+    <Binding name="PICKPOCKET_RUN" header="PICKPOCKET">Pickpocket.Run()</Binding>
+</Bindings>

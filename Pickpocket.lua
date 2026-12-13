@@ -26,10 +26,11 @@ local on = {}
 -- A mob that can be picked now: hostile or neutral, not a player, alive, out of combat, not
 -- picked lately, and in range. "C_Spell.IsSpellInRange" is nil for the wrong creature type,
 -- so only humanoids pass. A GUID string is a unit token (NamePlate.md "GUID literals").
+-- Asked once per mob at a key press, never on a timer: no event to wait for.
 local function Pickable(guid)
     if not guid or tried[guid] or picked[guid] and GetTime() - picked[guid] < FORGET then return false end
-    return UnitExists(guid) and not UnitIsPlayer(guid) and not UnitIsDead(guid) and UnitCanAttack("player", guid)
-        and not UnitAffectingCombat(guid) and C_Spell.IsSpellInRange(spell, guid) == true
+    return UnitExists(guid) and not UnitIsPlayer(guid) and not UnitIsDead(guid) and UnitCanAttack("player", guid) -- vanillaforge-ignore: visibility-polled (at a key press)
+        and not UnitAffectingCombat(guid) and C_Spell.IsSpellInRange(spell, guid) == true -- vanillaforge-ignore: combat-state-poll (at a key press)
 end
 
 -- Your target and the mob under the mouse first, then every unit with a nameplate.

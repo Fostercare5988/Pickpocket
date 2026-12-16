@@ -132,7 +132,7 @@ function on.UNIT_DIED(guid)
     picked[guid] = nil
 end
 
-frame:SetScript("OnEvent", function() on[event](arg1, arg2, arg3, arg4) end)
+frame:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4) on[event](arg1, arg2, arg3, arg4) end)
 frame:RegisterEvent("UNIT_DIED")
 
 SLASH_PICKPOCKET1 = "/pickpocket"
